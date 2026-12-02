@@ -54,9 +54,9 @@ const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>
     <h1>Wirkungsgrad</h1>
     <div class="sub">Wie effizient nutzen wir Energie? – Ben &amp; Jano</div>
     <div class="stats">
-      <div><b>8</b>Inhaltsfolien (+ Quellenfolie)</div>
-      <div><b>ca. 10 min</b>Gesamtsprechzeit</div>
-      <div><b>Ben</b>Folien 1–4</div>
+      <div><b>8 + Quiz</b>Inhaltsfolien (+ Quellenfolie)</div>
+      <div><b>ca. 11 min</b>Gesamtsprechzeit</div>
+      <div><b>Ben</b>Folien 1–4 + Quiz</div>
       <div><b>Jano</b>Folien 5–8</div>
     </div>
   </div>
@@ -65,7 +65,7 @@ const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>
   <div class="tips"><b>Hinweise zum Vortrag</b>
     <ul>
       <li>Der Text ist eine Sprechvorlage, kein Ablesetext – sinngemäß und frei vortragen.</li>
-      <li>Auf Folie 3 und 6 erscheinen die Rechenschritte per Klick nacheinander; erst klicken, dann erklären.</li>
+      <li>Auf Folie 3 und 6 erscheinen die Rechenschritte per Klick nacheinander; erst klicken, dann erklären. Beim Quiz (Folie 9) erscheint die richtige Antwort erst beim Klick, also zuerst die Klasse raten lassen.</li>
       <li>Die Prozentwerte auf Folie 5 sind Richtwerte – das beim Vortrag ruhig betonen.</li>
       <li>Umfang: Ben ca. ${per("Ben")} Wörter, Jano ca. ${per("Jano")} Wörter, zusammen ${total} Wörter (ruhiges Sprechtempo: ${mins(total)}).</li>
     </ul>

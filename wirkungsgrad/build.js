@@ -359,7 +359,42 @@ async function icon(Comp, color, size = 256) {
     notes(s, 7);
   }
 
-  // ---------- Folie 9: Quellen ----------
+  // ---------- Folie 9: Quiz ----------
+  {
+    const s = content("Abschluss", "Quiz", "Kleines Quiz: Was habt ihr behalten?");
+    const quiz = [
+      ["Wofür steht das Formelzeichen η?", ["Energie", "Wirkungsgrad", "Leistung"], 1],
+      ["Eine Lampe erhält 200 J und gibt 20 J als Licht ab. Wie groß ist ihr Wirkungsgrad?", ["10 %", "20 %", "90 %"], 0],
+      ["Was passiert mit der Verlustenergie?", ["Sie verschwindet einfach", "Sie wird z. B. in Wärme und Schall umgewandelt", "Sie fließt zurück ins Stromnetz"], 1],
+      ["Welches Gerät hat den höchsten Wirkungsgrad?", ["Glühlampe", "Benzinmotor", "Elektromotor"], 2],
+    ];
+    const gap = 0.3, cw = (W - 2 * M - gap) / 2, ch = (6.75 - 1.75 - gap) / 2;
+    quiz.forEach(([q, opts, right], i) => {
+      const x = M + (i % 2) * (cw + gap), y = 1.75 + Math.floor(i / 2) * (ch + gap);
+      card(s, `Quiz ${i + 1} Karte`, x, y, cw, ch);
+      s.addText([
+        { text: `${i + 1}  `, options: { color: C.accent2 } },
+        { text: q, options: { color: C.text1 } },
+      ], { objectName: `Quiz ${i + 1} Frage`, isTextBox: true, x: x + 0.3, y: y + 0.15, w: cw - 0.6, h: 0.68, fontSize: 16, bold: true, valign: "middle", margin: 0 });
+      opts.forEach((o, k) => {
+        const oy = y + 0.9 + k * 0.45, letter = "ABC"[k];
+        const optText = (dark) => [
+          { text: `${letter}   `, options: { bold: true, color: dark ? C.background1 : C.accent1 } },
+          { text: o, options: { color: dark ? C.background1 : C.text1, bold: dark } },
+        ];
+        s.addShape(pres.shapes.ROUNDED_RECTANGLE, { objectName: `Quiz ${i + 1} Option ${letter}`, x: x + 0.3, y: oy, w: cw - 0.6, h: 0.37, rectRadius: 0.08, fill: { color: C.accent5 }, line: { color: C.accent4, width: 0.75 } });
+        s.addText(optText(false), { objectName: `Quiz ${i + 1} Option ${letter} Text`, isTextBox: true, x: x + 0.45, y: oy, w: cw - 0.9, h: 0.37, fontSize: 14, valign: "middle", margin: 0 });
+        if (k === right) {
+          // Lösung: erscheint per Klick über der richtigen Antwort.
+          s.addShape(pres.shapes.ROUNDED_RECTANGLE, { objectName: `Quiz ${i + 1} Loesung Feld`, x: x + 0.3, y: oy, w: cw - 0.6, h: 0.37, rectRadius: 0.08, fill: { color: C.accent2 }, line: { color: C.accent2, width: 0.75 } });
+          s.addText([...optText(true), { text: "   ✓", options: { bold: true, color: C.background1 } }], { objectName: `Quiz ${i + 1} Loesung Text`, isTextBox: true, x: x + 0.45, y: oy, w: cw - 0.9, h: 0.37, fontSize: 14, valign: "middle", margin: 0 });
+        }
+      });
+    });
+    notes(s, 8);
+  }
+
+  // ---------- Folie 10: Quellen ----------
   {
     const s = content("Abschluss", "08 · Quellen", "Quellen");
     const src = [

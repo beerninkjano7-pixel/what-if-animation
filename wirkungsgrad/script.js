@@ -71,4 +71,15 @@ module.exports = [
       "Unsere Quellen sind auf der letzten Folie. Danke fürs Zuhören! Habt ihr noch Fragen?",
     ],
   },
+  {
+    nr: 9, title: "Quiz", speaker: "Ben", dauer: "ca. 1:30 min",
+    text: [
+      "Bevor wir ganz fertig sind, haben wir noch ein kleines Quiz für euch. Es sind vier Fragen und immer drei Antworten, und ihr könnt einfach reinrufen oder euch melden.",
+      "Erste Frage, wofür steht das Zeichen η? Ist das die Energie, der Wirkungsgrad oder die Leistung? ... Genau, das ist der Wirkungsgrad, also Antwort B.",
+      "Zweite Frage, eine Lampe bekommt 200 Joule und gibt 20 Joule als Licht ab. Wie groß ist der Wirkungsgrad? ... Richtig ist A, 10 Prozent. Man rechnet 20 durch 200, das ist 0,1, und mal 100 Prozent sind das 10 Prozent.",
+      "Dritte Frage, was passiert mit der Verlustenergie? ... Das ist B, sie wird zum Beispiel in Wärme und Schall umgewandelt. Sie verschwindet ja nicht, wegen dem Energieerhaltungssatz.",
+      "Und die letzte Frage, welches Gerät hat den höchsten Wirkungsgrad? ... Das ist C, der Elektromotor, mit ungefähr 80 bis über 90 Prozent.",
+      "Super, dann habt ihr ja gut aufgepasst. Danke nochmal fürs Zuhören!",
+    ],
+  },
 ];

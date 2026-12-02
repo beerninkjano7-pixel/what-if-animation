@@ -14,6 +14,7 @@ ANIM = {
     3: [["Beispiel Aufgabe"], ["Schritt 1", "Schritt 2"], ["Trennlinie", "Beispiel Ergebnis"]],
     6: [[f"Schritt {i} "] for i in range(1, 7)],
     8: [["Energie Orb", "Abschlussfrage"]],
+    9: [[f"Quiz {i} Loesung"] for i in range(1, 5)],
 }
 
 TRANSITION = '<p:transition spd="med"><p:fade/></p:transition>'
