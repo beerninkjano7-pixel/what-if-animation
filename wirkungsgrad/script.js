@@ -67,8 +67,8 @@ module.exports = [
     nr: 8, title: "Zusammenfassung und Abschluss", speaker: "Jano", dauer: "ca. 1:00 min",
     text: [
       "Dann fassen wir nochmal kurz zusammen. Der Wirkungsgrad sagt aus, wie effizient Energie umgewandelt wird. Man rechnet ihn aus mit Nutzenergie durch zugeführte Energie mal 100 Prozent. Bei 100 Prozent würde die ganze Energie als Nutzenergie ankommen, das schafft aber in echt keine Maschine, weil zum Beispiel durch Reibung immer etwas zu Wärme wird. Die Energie geht dabei aber nicht verloren, sie wird nur umgewandelt. Und ein hoher Wirkungsgrad hilft dabei, Energie besser zu nutzen und damit auch Geld und Ressourcen zu sparen.",
-      "Zum Schluss haben wir noch eine Frage an euch, nämlich wie effizient nutzen wir eigentlich unsere Energie? Vielleicht denkt ihr ja mal dran, wenn euer Ladegerät das nächste Mal warm wird.",
-      "Unsere Quellen sind auf der letzten Folie. Danke fürs Zuhören! Habt ihr noch Fragen?",
+      "Rechts seht ihr das nochmal mit unserem Beispiel von vorhin. Von den 1000 Joule sind 800 Joule Nutzenergie, das ist der türkise Teil vom Ring, und 200 Joule sind Verlustenergie, das ist der orangene Teil. Das ergibt dann einen Wirkungsgrad von 80 Prozent.",
+      "So, und jetzt wollen wir mal testen, ob ihr aufgepasst habt. Ben hat dafür noch ein kleines Quiz.",
     ],
   },
   {
@@ -79,7 +79,7 @@ module.exports = [
       "Zweite Frage, eine Lampe bekommt 200 Joule und gibt 20 Joule als Licht ab. Wie groß ist der Wirkungsgrad? ... Richtig ist A, 10 Prozent. Man rechnet 20 durch 200, das ist 0,1, und mal 100 Prozent sind das 10 Prozent.",
       "Dritte Frage, was passiert mit der Verlustenergie? ... Das ist B, sie wird zum Beispiel in Wärme und Schall umgewandelt. Sie verschwindet ja nicht, wegen dem Energieerhaltungssatz.",
       "Und die letzte Frage, welches Gerät hat den höchsten Wirkungsgrad? ... Das ist C, der Elektromotor, mit ungefähr 80 bis über 90 Prozent.",
-      "Super, dann habt ihr ja gut aufgepasst. Danke nochmal fürs Zuhören!",
+      "Super, dann habt ihr ja gut aufgepasst. Unsere Quellen findet ihr auf der letzten Folie. Danke fürs Zuhören! Habt ihr noch Fragen?",
     ],
   },
 ];

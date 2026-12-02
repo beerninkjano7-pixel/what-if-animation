@@ -352,10 +352,29 @@ async function icon(Comp, color, size = 256) {
       s.addText(String(i + 1), { objectName: `Punkt ${i + 1} Nummer`, isTextBox: true, x: M, y: y + 0.08, w: 0.5, h: 0.5, fontSize: 15, bold: true, color: C.text1, align: "center", valign: "middle", margin: 0 });
       s.addText(runs.map((r) => ({ text: r.text, options: { ...(r.options || {}) } })), { objectName: `Punkt ${i + 1} Text`, isTextBox: true, x: M + 0.75, y, w: 6.4, h: 0.66, fontSize: 18, color: C.text1, valign: "middle", margin: 0 });
     });
-    // Closing question
-    const qx = 8.2, qw = W - M - qx;
-    s.addImage({ data: A.orb, x: qx + (qw - 3.4) / 2, y: 1.6, w: 3.4, h: 3.4, altText: "Leuchtende Energie-Visualisierung", objectName: "Energie Orb" });
-    s.addText("Wie effizient nutzen wir eigentlich unsere Energie?", { objectName: "Abschlussfrage", isTextBox: true, x: qx, y: 4.9, w: qw, h: 1.8, fontSize: 30, bold: true, color: C.text1, align: "center", valign: "middle", margin: 0 });
+    // Merkbild: Ringdiagramm Nutzen vs. Verlust (Beispiel 1000 J, η = 80 %)
+    const qx = 8.2, qw = W - M - qx, d = 3.3, dx = qx + (qw - d) / 2, dy = 1.7;
+    s.addChart(pres.charts.DOUGHNUT, [{ name: "Energie", labels: ["Nutzenergie", "Verlustenergie"], values: [800, 200] }], {
+      objectName: "Ringdiagramm Wirkungsgrad", x: dx, y: dy, w: d, h: d, holeSize: 72,
+      chartColors: [HEX.turq, HEX.amber], dataBorder: { pt: 2, color: HEX.bg },
+      showValue: false, showPercent: false, showLabel: false, showLegend: false, showTitle: false, firstSliceAng: 0,
+    });
+    s.addText([
+      { text: "80 %", options: { fontSize: 40, bold: true, color: C.accent2, breakLine: true } },
+      { text: "Wirkungsgrad", options: { fontSize: 14, color: C.text2 } },
+    ], { objectName: "Ring Mitte", isTextBox: true, x: dx + 0.55, y: dy + 1.05, w: d - 1.1, h: 1.2, align: "center", valign: "middle", margin: 0 });
+    const leg = [["Nutzenergie", "800 J", C.accent2], ["Verlustenergie", "200 J", C.accent3]];
+    leg.forEach(([lab, val, col], i) => {
+      const y = 5.2 + i * 0.42;
+      s.addShape(pres.shapes.OVAL, { objectName: `Ring Legende ${i + 1} Punkt`, x: qx + 0.35, y: y + 0.09, w: 0.2, h: 0.2, fill: { color: col }, line: { type: "none" } });
+      s.addText(lab, { objectName: `Ring Legende ${i + 1} Text`, isTextBox: true, x: qx + 0.7, y, w: 2.4, h: 0.38, fontSize: 15, color: C.text1, valign: "middle", margin: 0 });
+      s.addText(val, { objectName: `Ring Legende ${i + 1} Wert`, isTextBox: true, x: qx + qw - 1.6, y, w: 1.25, h: 0.38, fontSize: 15, bold: true, color: col, align: "right", valign: "middle", margin: 0 });
+    });
+    s.addShape(pres.shapes.LINE, { objectName: "Ring Legende Linie", x: qx + 0.35, y: 6.1, w: qw - 0.7, h: 0, line: { color: C.accent4, width: 1 } });
+    s.addText([
+      { text: "Zugeführt", options: { color: C.text2 } },
+    ], { objectName: "Ring Summe Text", isTextBox: true, x: qx + 0.7, y: 6.18, w: 2.4, h: 0.38, fontSize: 15, valign: "middle", margin: 0 });
+    s.addText("1000 J", { objectName: "Ring Summe Wert", isTextBox: true, x: qx + qw - 1.6, y: 6.18, w: 1.25, h: 0.38, fontSize: 15, bold: true, color: C.text1, align: "right", valign: "middle", margin: 0 });
     notes(s, 7);
   }
 
